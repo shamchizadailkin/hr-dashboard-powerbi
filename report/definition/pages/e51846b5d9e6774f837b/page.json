@@ -1,0 +1,1 @@
+{"$schema":"https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json","name":"e51846b5d9e6774f837b","displayName":"Page 1","displayOption":"ActualSize","height":300,"width":400,"objects":{"background":[{"properties":{"color":{"solid":{"color":{"expr":{"Literal":{"Value":"'#BADCFB'"}}}}}}}]},"visibility":"HiddenInViewMode","type":"Tooltip"}

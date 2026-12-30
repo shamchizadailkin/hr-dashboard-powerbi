@@ -1,0 +1,4 @@
+Power BI HR Dashboard: işçi heyəti, işə qəbul kanalları, işdən çıxışlar və illik müqayisə üzrə interaktiv hesabat (DAX, data modeli, tooltip səhifələri)
+
+Topics: power-bi, dax, hr-analytics, dashboard, data-visualization, business-intelligence, data-analytics
+Repo adı: hr-dashboard-powerbi

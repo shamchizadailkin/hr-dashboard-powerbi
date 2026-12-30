@@ -1,0 +1,24 @@
+<!doctype html><html lang="az"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>HR Dashboard — data modeli</title><style>
+body{margin:0;background:#eef3f8;font-family:"Segoe UI",Arial,sans-serif;color:#063b5c}header{padding:14px 20px;background:#063b5c;color:#fff}h1{font-size:20px;margin:0}p{margin:4px 0 0;font-size:14px}
+svg{display:block;width:100%;height:auto;touch-action:none}.t{cursor:grab}.dim{opacity:.18}.f{stroke:#3f8fd6;stroke-width:3;fill:none;stroke-dasharray:9 7;animation:m 1s linear infinite}@keyframes m{to{stroke-dashoffset:-16}}@media(prefers-reduced-motion:reduce){.f{animation:none}}</style></head><body>
+<header><h1>HR Dashboard: data modeli</h1><p>Cədvəli sürüşdür. Üzərinə gələndə onun əlaqələri seçilir. Xətlərdəki hərəkət filter istiqamətini göstərir.</p></header>
+<svg id="s" viewBox="0 0 1400 620"></svg><script>
+const T={"D": ["Departments", 60, 120, 300, ["Department", "Division"]], "Q": ["Quota", 60, 400, 300, ["Department", "Year", "Approved Headcount", "Hiring Quota"]], "E": ["Employees", 540, 40, 320, ["Employee ID", "Department", "Employee Status", "Gender", "Recruitment Channel", "Salary", "Birth Date", "Hire Date", "Termination Date", "Updated On"]], "L0": ["LocalDateTable", 1040, 30, 300, ["Date (Birth Date)"]], "L1": ["LocalDateTable", 1040, 170, 300, ["Date (Hire Date)"]], "L2": ["LocalDateTable", 1040, 310, 300, ["Date (Termination Date)"]], "L3": ["LocalDateTable", 1040, 450, 300, ["Date (Updated On)"]]},L=[["D", "E", 0, 1], ["D", "Q", 0, 0], ["L0", "E", 0, 6], ["L1", "E", 0, 7], ["L2", "E", 0, 8], ["L3", "E", 0, 9]],s=document.getElementById('s'),N='http://www.w3.org/2000/svg';
+function el(n,a,p=s,txt){const e=document.createElementNS(N,n);for(const k in a)e.setAttribute(k,a[k]);if(txt)e.textContent=txt;p.appendChild(e);return e}
+const lg=el('g',{}),G={},H=t=>58+30*t[4].length;
+const E=L.map(l=>({l,p:el('path',{class:'f'},lg),a:el('text',{'font-size':20,'text-anchor':'middle',fill:'#063b5c'},lg,'1'),b:el('text',{'font-size':22,'text-anchor':'middle',fill:'#063b5c'},lg,'*')}));
+function draw(){for(const k in T)G[k].setAttribute('transform',`translate(${T[k][1]},${T[k][2]})`);
+for(const {l:[a,b,ra,rb],p,a:one,b:many} of E){const A=T[a],B=T[b];let x1,y1,x2,y2,c1,c2;
+if(b==='Q'){const down=A[2]<B[2];x1=A[1]+A[3]/2;x2=B[1]+B[3]/2;y1=down?A[2]+H(A):A[2];y2=down?B[2]:B[2]+H(B);const d=down?1:-1;c1=[x1,y1+d*60];c2=[x2,y2-d*60];one.setAttribute('x',x1+16);one.setAttribute('y',y1+d*22);many.setAttribute('x',x2+16);many.setAttribute('y',y2-d*12)}
+else{const r=A[1]+A[3]/2<B[1]+B[3]/2,d=r?1:-1;x1=r?A[1]+A[3]:A[1];x2=r?B[1]:B[1]+B[3];y1=A[2]+70+30*ra;y2=B[2]+70+30*rb;c1=[x1+d*90,y1];c2=[x2-d*90,y2];one.setAttribute('x',x1+d*16);one.setAttribute('y',y1-8);many.setAttribute('x',x2-d*16);many.setAttribute('y',y2-8)}
+p.setAttribute('d',`M${x1},${y1} C${c1} ${c2} ${x2},${y2}`)}}
+function focus(k){const on=new Set([k]);E.forEach(e=>{const hit=!k||e.l[0]===k||e.l[1]===k;[e.p,e.a,e.b].forEach(x=>x.classList.toggle('dim',!hit));if(k&&hit){on.add(e.l[0]);on.add(e.l[1])}});for(const i in G)G[i].classList.toggle('dim',!!k&&!on.has(i))}
+let drag;const pt=e=>new DOMPoint(e.clientX,e.clientY).matrixTransform(s.getScreenCTM().inverse());
+for(const k in T){const [n,x,y,w,c]=T[k],col=k[0]==='L'?'#7a8a99':'#063b5c',g=G[k]=el('g',{class:'t'});
+el('rect',{width:w,height:H(T[k]),fill:'#fff',stroke:col,'stroke-width':2},g);el('rect',{width:w,height:46,fill:col},g);
+el('text',{x:w/2,y:29,'text-anchor':'middle',fill:'#fff','font-weight':'bold','font-size':19},g,n);c.forEach((v,i)=>el('text',{x:16,y:76+i*30,'font-size':17,fill:'#222'},g,v));
+g.onpointerenter=()=>drag||focus(k);g.onpointerleave=()=>drag||focus();
+g.onpointerdown=e=>{const p=pt(e);drag={k,dx:p.x-T[k][1],dy:p.y-T[k][2]};g.setPointerCapture(e.pointerId);focus(k)};
+g.onpointermove=e=>{if(!drag)return;const p=pt(e);T[k][1]=Math.max(0,Math.min(1400-w,p.x-drag.dx));T[k][2]=Math.max(0,Math.min(620-H(T[k]),p.y-drag.dy));draw()};
+g.onpointerup=g.onpointercancel=()=>{drag=null;focus()}}
+draw();</script></body></html>

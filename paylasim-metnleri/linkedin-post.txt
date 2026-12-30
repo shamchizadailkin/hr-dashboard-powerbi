@@ -1,0 +1,24 @@
+📊 Yeni layihəm: Power BI ilə HR Dashboard
+
+HR-da suallar çox olur: neçə aktiv işçimiz var? Hansı departamentdə boş ştat qalıb? Namizədlər hansı kanaldan gəlir? İşdən çıxışların səbəbi nədir?
+
+Bu suallara bir hesabatda cavab vermək üçün 3 səhifəlik interaktiv dashboard hazırladım:
+
+🔹 Ümumi baxış: ştat, maaş fondu, departament, ofis və nəsillər üzrə bölgü
+🔹 Qəbul kanalları: kanalların nəticəsi, kvota dolumu və qalma faizi
+🔹 Trend və illik müqayisə: 2026 və 2025 üzrə qəbul, çıxışlar və xalis artım
+
+Diqqətimi çəkən bəzi məqamlar:
+✅ 470 aktiv işçi, 45 boş ştat
+✅ 2026-da ən çox işə qəbul LinkedIn üzərindən olub (95-dən 23-ü)
+✅ 144 nəfərlik qəbul kvotasının 66%-i dolub
+✅ 50 işdən çıxışın 36-sı könüllüdür
+
+İstifadə etdiklərim: Power BI, DAX, data modelləşdirmə, tooltip səhifələri, səhifələrarası naviqasiya.
+
+🎥 Videoda dashboard-un necə işlədiyini göstərirəm.
+🔗 GitHub: [link]
+
+Fikir və təkliflərinizi eşitmək maraqlı olardı. Siz HR hesabatında ilk olaraq hansı göstəriciyə baxırsınız?
+
+#PowerBI #DAX #DataAnalytics #HRAnalytics #DataVisualization #BusinessIntelligence
